@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.hotelmanagement.controller.MainController" stylesheets="@styles.css">
+    <top>
+        <VBox>
+            <!-- ═══════════════════════════ RESORT HERO HEADER ══════════════════════════ -->
+            <StackPane fx:id="heroSection" prefHeight="220" maxHeight="220">
+                <ImageView fx:id="imgHero" fitHeight="220" preserveRatio="false" smooth="true" />
+               <Pane styleClass="dark-overlay"/>
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets top="0" right="40" bottom="0" left="40"/>
+                    </padding>
+                    <VBox alignment="CENTER_LEFT">
+                        <Label text="WILLOW RETREAT" styleClass="hotel-heading" />
+                        <Label text="A TRANQUIL ESCAPE INTO NATURE" styleClass="hero-tagline" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <VBox alignment="CENTER_RIGHT" spacing="12">
+                        <Button text="Save Backup" onAction="#handleSaveData" styleClass="primary-button" prefWidth="160" />
+                        <Label fx:id="lblDashboardStatus" text="Resort Operations Active" styleClass="hud-label" opacity="1" />
+                    </VBox>
+                </HBox>
+            </StackPane>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            
+            <!-- ═══════════════════════════ DASHBOARD TAB ══════════════════════════ -->
+            <Tab text="Resort Dashboard">
+                <VBox spacing="20">
+                    <padding><Insets top="20" right="10" bottom="20" left="10"/></padding>
+                    
+                    <Label text="Resort Operations Center" styleClass="section-label" />
+                    
+                    <HBox spacing="20" alignment="CENTER">
+                        <VBox alignment="CENTER" spacing="5" styleClass="metric-card" HBox.hgrow="ALWAYS" prefHeight="100">
+                            <Label text="🌿 DAILY REVENUE" styleClass="metric-label" style="-fx-font-size: 11px;"/>
+                            <Label fx:id="lblTodayRevenue" text="₹0.00" styleClass="metric-value" style="-fx-font-size: 26px;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="5" styleClass="metric-card" HBox.hgrow="ALWAYS" prefHeight="100">
+                            <Label text="📅 MONTHLY REVENUE" styleClass="metric-label" style="-fx-font-size: 11px;"/>
+                            <Label fx:id="lblMonthlyRevenue" text="₹0.00" styleClass="metric-value" style="-fx-font-size: 26px;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="5" styleClass="metric-card" HBox.hgrow="ALWAYS" prefHeight="100">
+                            <Label text="🏡 POPULAR SUITE" styleClass="metric-label" style="-fx-font-size: 11px;"/>
+                            <Label fx:id="lblPopularRoom" text="Standard" styleClass="metric-value" style="-fx-font-size: 26px;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="5" styleClass="metric-card" HBox.hgrow="ALWAYS" prefHeight="100">
+                            <Label text="💆 TOP AMENITY" styleClass="metric-label" style="-fx-font-size: 11px;"/>
+                            <Label fx:id="lblPopularAmenity" text="Nature Walk" styleClass="metric-value" style="-fx-font-size: 26px;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <VBox spacing="10" VBox.vgrow="ALWAYS">
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Live Suite Inventory" styleClass="section-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="txtDashboardSearch" promptText="Filter by Suite No..." prefWidth="250" onKeyReleased="#handleDashboardSearch" />
+                        </HBox>
+                        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="card-scrollpane">
+                            <TilePane fx:id="tileRoomCards" hgap="15" vgap="15">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                            </TilePane>
+                        </ScrollPane>
+                    </VBox>
+                </VBox>
+            </Tab>
+
+            <!-- ═══════════════════════════ ROOMS TAB ═══════════════════════════ -->
+            <Tab text="Resort Suites">
+                <HBox spacing="20">
+                    <padding><Insets top="20" right="0" bottom="20" left="0"/></padding>
+                    <VBox spacing="20" prefWidth="320" styleClass="glass-card" alignment="TOP_CENTER">
+                        <Label text="New Suite Registration" styleClass="section-label" prefWidth="280" />
+                        <VBox spacing="12">
+                            <Label text="Suite Type" styleClass="metric-label" />
+                            <ComboBox fx:id="cmbNewRoomType" promptText="Select Suite Type" prefWidth="280" />
+                            
+                            <Label text="Suite Number" styleClass="metric-label" />
+                            <TextField fx:id="txtNewRoomNumber" promptText="e.g., 101" prefWidth="280" />
+                        </VBox>
+                        <Region VBox.vgrow="ALWAYS" minHeight="30" />
+                        <Button text="Add Suite" onAction="#handleAddRoom" styleClass="primary-button" prefWidth="280" />
+                    </VBox>
+                    
+                    <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="glass-card">
+                        <Label text="Suite Inventory Archive" styleClass="section-label" />
+                        <TableView fx:id="tblRooms" VBox.vgrow="ALWAYS" styleClass="table-view">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <columns>
+                                <TableColumn text="Suite No">
+                                    <cellValueFactory><PropertyValueFactory property="roomNumber" /></cellValueFactory>
+                                 </TableColumn>
+                                <TableColumn text="Type">
+                                    <cellValueFactory><PropertyValueFactory property="roomType" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Status">
+                                    <cellValueFactory><PropertyValueFactory property="status" /></cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- ═══════════════════════════ BOOKINGS TAB ════════════════════════ -->
+            <Tab text="Guest Registration">
+                <HBox spacing="20">
+                    <padding><Insets top="20" right="0" bottom="20" left="0"/></padding>
+                    <ScrollPane fitToWidth="true" prefWidth="440" styleClass="form-scrollpane" hbarPolicy="NEVER">
+                        <VBox spacing="15" styleClass="form-container">
+                            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                            <Label text="Guest Registration Form" styleClass="section-label" />
+                            <GridPane hgap="20" vgap="12">
+                                <columnConstraints>
+                                    <ColumnConstraints prefWidth="130"/>
+                                    <ColumnConstraints prefWidth="250"/>
+                                </columnConstraints>
+                                <Label text="Guest Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="metric-label" />
+                                <TextField fx:id="txtGuestName" promptText="Guest Full Name" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                <Label text="Phone:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="metric-label" />
+                                <TextField fx:id="txtPhone" promptText="Contact Number" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="ID Type:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="metric-label" />
+                                <ComboBox fx:id="cmbIdType" promptText="Identity Source" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="ID Number:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="metric-label" />
+                                <TextField fx:id="txtIdNumber" promptText="Document Details" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Label text="Occupants:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="metric-label" />
+                                <TextField fx:id="txtOccupants" promptText="Headcount" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                                <Label text="Select Suite:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="metric-label" />
+                                <ComboBox fx:id="cmbRoomNumber" promptText="Available Suites" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                                <Label text="Check-in:" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="metric-label" />
+                                <DatePicker fx:id="dpCheckIn" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                                <Label text="Check-out:" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="metric-label" />
+                                <DatePicker fx:id="dpCheckOut" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                            </GridPane>
+
+                            <Label text="Resort Amenities" styleClass="section-label" style="-fx-font-size: 16px;" />
+                            <FlowPane hgap="10" vgap="8">
+                                <CheckBox fx:id="chkBreakfast" text="Breakfast" />
+                                <CheckBox fx:id="chkSpa" text="Spa Session" />
+                                <CheckBox fx:id="chkLaundry" text="Laundry" />
+                                <CheckBox fx:id="chkWifi" text="Wi-Fi" />
+                                <CheckBox fx:id="chkHeritageTour" text="Nature Walk" />
+                                <CheckBox fx:id="chkHeritageDining" text="Organic Dining" />
+                                <CheckBox fx:id="chkHeritageCulture" text="Yoga Class" />
+                            </FlowPane>
+                            <Region minHeight="10" />
+                            <Button text="Register Guest" onAction="#handleBookRoom" styleClass="primary-button" prefWidth="380" minHeight="45" />
+                        </VBox>
+                    </ScrollPane>
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="glass-card">
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Label text="Active Guest Logs" styleClass="section-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="txtSearch" promptText="Filter active records..." prefWidth="200" onKeyReleased="#handleSearch" />
+                            <Button text="Initiate Checkout" onAction="#handleCheckout" styleClass="danger-button" />
+                        </HBox>
+                        <TableView fx:id="tblBookings" VBox.vgrow="ALWAYS" styleClass="table-view">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <columns>
+                                <TableColumn text="Guest Name" prefWidth="180">
+                                    <cellValueFactory><PropertyValueFactory property="guestName" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Suite" prefWidth="80">
+                                    <cellValueFactory><PropertyValueFactory property="roomNumber" /></cellValueFactory>
+                                </TableColumn>
+                                <TableColumn text="Exit Date" prefWidth="120">
+                                    <cellValueFactory><PropertyValueFactory property="checkOutDate" /></cellValueFactory>
+                                </TableColumn>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- ═══════════════════════════ ARCHIVE TABS ════════════════════════ -->
+            <Tab text="Guest History">
+                <VBox spacing="20" styleClass="glass-card">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="Retreat Guest Archives" styleClass="section-label" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtHistorySearch" promptText="Search historical logs..." prefWidth="280" onKeyReleased="#handleHistorySearch" />
+                    </HBox>
+                    <TableView fx:id="tblBookingHistory" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn text="Guest Name" prefWidth="250">
+                                <cellValueFactory><PropertyValueFactory property="guestName" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Suite" prefWidth="120">
+                                <cellValueFactory><PropertyValueFactory property="roomNumber" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Departure" prefWidth="150">
+                                <cellValueFactory><PropertyValueFactory property="checkOutDate" /></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="Financial Archives">
+                <VBox spacing="20" styleClass="glass-card">
+                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                    <HBox spacing="15" alignment="CENTER_LEFT">
+                        <Label text="Retreat Revenue Logs" styleClass="section-label" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtBillSearch" promptText="Identify financial records..." prefWidth="280" onKeyReleased="#handleBillSearch" />
+                    </HBox>
+                    <TableView fx:id="tblBillHistory" VBox.vgrow="ALWAYS" styleClass="table-view">
+                        <columns>
+                            <TableColumn text="Revenue Source" prefWidth="200">
+                                <cellValueFactory><PropertyValueFactory property="guestName" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Amount (INR)" prefWidth="120">
+                                <cellValueFactory><PropertyValueFactory property="totalAmount" /></cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Settlement Date" prefWidth="140">
+                                <cellValueFactory><PropertyValueFactory property="checkOutDate" /></cellValueFactory>
+                            </TableColumn>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,217 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   AMBER ECHOES - ROYAL HERITAGE STABILITY THEME (FIX MODE FINAL)
+   Absolute Contrast: #FFFFFF / #FFD700 on Deep Dark Backgrounds
+   Typography: 'Cinzel', 'Georgia', serif (Serif Style Everywhere)
+   Status Badges: Green (Available), Red (Occupied), Yellow (Cleaning)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.root {
+    -fx-font-family: 'Cinzel', 'Georgia', serif;
+    -fx-background-color: #0F0F12;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   TYPOGRAPHY & BRANDING
+   ───────────────────────────────────�/* ─────────────────────────────────────────────────────────────────────────────
+   TABLE VIEW (IMPERIAL READABILITY)
+   ───────────────────────────────────────────────────────────────────────────── */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 215, 0, 0.4);
+    -fx-font-family: 'Cinzel', serif;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1A1C25;
+}
+
+.table-view .column-header {
+    -fx-background-color: #1A1C25;
+    -fx-border-color: transparent transparent rgba(255, 215, 0, 0.4) transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFD700; /* IMPERIAL GOLD HEADERS */
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.table-row-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF; /* MAIN TEXT: WHITE */
+    -fx-font-size: 14px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgba(255, 215, 0, 0.3);
+    -fx-text-fill: #FFFFFF;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #FFD700;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   COMBO BOX & INPUTS (STRICTURED ALIGNMENT)
+   ───────────────────────────────────────────────────────────────────────────── */
+.combo-box, .combo-box .label, .text-field, .date-picker {
+    -fx-background-color: #25252D;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-font-family: 'Cinzel', serif;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.4);
+}
+
+.text-field:focused, .date-picker:focused, .combo-box:focused {
+    -fx-border-color: #FFD700;
+    -fx-border-width: 1.5;
+}
+
+.combo-box .list-view {
+    -fx-background-color: #1A1C25;
+    -fx-border-color: #FFD700;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-color: transparent;
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: rgba(255, 215, 0, 0.2);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   ROOM CARDS & STATUS BADGES
+   ───────────────────────────────────────────────────────────────────────────── */
+.room-card {
+    -fx-background-color: #1A1C25;
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255, 215, 0, 0.4);
+    -fx-border-radius: 12;
+}
+
+.card-badge {
+    -fx-padding: 5 15;
+    -fx-background-radius: 15;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-available { -fx-background-color: #27ae60; }
+.badge-occupied { -fx-background-color: #e74c3c; }
+.badge-cleaning { -fx-background-color: #f1c40f; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   METRICS & LABELS
+   ───────────────────────────────────────────────────────────────────────────── */
+.metric-card {
+    -fx-background-color: #1A1C25;
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(255, 215, 0, 0.4);
+}
+
+.metric-value {
+    -fx-text-fill: #FFD700;
+    -fx-font-weight: bold;
+}
+
+.metric-label {
+    -fx-text-fill: #B0B0B0; /* SECONDARY TEXT: LIGHT GREY */
+    -fx-font-weight: bold;
+}
+
+.glass-card {
+    -fx-background-color: rgba(26, 28, 37, 0.8);
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-padding: 20;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   COMPONENTS
+   ───────────────────────────────────────────────────────────────────────────── */
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #C8A84B, #E2725B);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.danger-button {
+    -fx-background-color: #8B0000;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+x-border-color: rgba(255, 215, 0, 0.4);
+    -fx-border-radius: 12;
+}
+
+.card-badge {
+    -fx-padding: 5 15;
+    -fx-background-radius: 15;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-available {
+    -fx-background-color: #27ae60; /* RECOVERY GREEN */
+}
+
+.badge-occupied {
+    -fx-background-color: #e74c3c; /* ROYAL RED */
+}
+
+.badge-cleaning {
+    -fx-background-color: #f1c40f; /* AMBER YELLOW */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DASHBOARD CARDS
+   ───────────────────────────────────────────────────────────────────────────── */
+.metric-card {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(255, 215, 0, 0.15), rgba(226, 114, 91, 0.1));
+    -fx-background-radius: 15;
+    -fx-border-color: rgba(255, 215, 0, 0.4);
+}
+
+.metric-value {
+    -fx-text-fill: #FFD700;
+    -fx-font-weight: bold;
+}
+
+.metric-label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SCROLLING & DIALOGS
+   ───────────────────────────────────────────────────────────────────────────── */
+.dialog-pane {
+    -fx-background-color: #1A1C25;
+    -fx-border-color: #FFD700;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 15;
+    -fx-font-family: 'Cinzel', serif;
+}
+
+.primary-button {
+    -fx-background-color: linear-gradient(to right, #C8A84B, #E2725B);
+    -fx-text-fill: white;
+}

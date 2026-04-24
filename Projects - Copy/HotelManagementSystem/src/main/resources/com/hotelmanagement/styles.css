@@ -1,0 +1,262 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   WILLOW RETREAT - CALM RESORT UI
+   Light Theme + Nature Colors + Clean Readability
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.root {
+    -fx-font-family: 'Poppins', 'Lato', 'Segoe UI', sans-serif;
+    -fx-background-color: #F8F9FA;
+    /* Light airy grayish white */
+}
+
+/* ───────────────────────── HEADINGS ───────────────────────── */
+.hotel-heading {
+    -fx-font-family: 'Playfair Display', 'Georgia', serif;
+    -fx-text-fill: linear-gradient(from 0% 0% to 100% 0%, #F5F1E8 0%, #D4AF37 50%, #F5F1E8 100%);
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 20, 0.6, 0, 4);
+}
+
+.header-overlay {
+    -fx-background-color: linear-gradient(from 0% 0% to 0% 100%, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.hero-tagline {
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-text-fill: #F5F1E8;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0.5, 0, 2);
+}
+
+.section-label {
+    -fx-font-family: 'Playfair Display', 'Georgia', serif;
+    -fx-text-fill: #2F5D50;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #7A9E7E transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 0 0 8 0;
+}
+
+/* ───────────────────────── TEXT ───────────────────────── */
+
+.label {
+    -fx-text-fill: #333333;
+}
+
+.hud-label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+/* ───────────────────────── TABLES ───────────────────────── */
+
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #E6D3B3;
+    -fx-border-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E6D3B3 !important;
+}
+
+.table-view .column-header {
+    -fx-background-color: #E6D3B3 !important;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #2F5D50;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.table-cell {
+    -fx-text-fill: #333333;
+    -fx-border-color: transparent rgba(0, 0, 0, 0.05) transparent transparent;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-cell-size: 40px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F5F1E8;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #7A9E7E;
+    -fx-text-fill: #FFFFFF;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #7A9E7E;
+    -fx-font-size: 16px;
+}
+
+/* ───────────────────────── FORM PANEL ───────────────────────── */
+
+.form-container,
+.glass-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E6D3B3;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 10, 0, 0, 2);
+}
+
+/* ───────────────────────── INPUTS ───────────────────────── */
+
+.text-field,
+.combo-box,
+.date-picker {
+    -fx-background-color: #F8F9FA;
+    -fx-text-fill: #333333;
+    -fx-border-color: transparent transparent #E6D3B3 transparent;
+    -fx-padding: 8 12;
+    -fx-background-radius: 4 4 0 0;
+    -fx-border-radius: 0;
+    -fx-prompt-text-fill: #999999;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: transparent transparent #7A9E7E transparent;
+}
+
+.check-box {
+    -fx-text-fill: #333333;
+}
+
+.combo-box>.list-cell {
+    -fx-text-fill: #333333;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E6D3B3;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #333333;
+    -fx-background-color: transparent;
+    -fx-padding: 8 12;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:filled:selected,
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #F5F1E8;
+    -fx-text-fill: #2F5D50;
+}
+
+/* ───────────────────────── BADGES ───────────────────────── */
+
+.card-badge {
+    -fx-padding: 4 10;
+    -fx-background-radius: 5;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.badge-available {
+    -fx-background-color: #6EC1B3;
+}
+
+/* Soft Teal */
+.badge-occupied {
+    -fx-background-color: #E74C3C;
+}
+
+.badge-cleaning {
+    -fx-background-color: #F39C12;
+}
+
+/* ───────────────────────── BUTTONS ───────────────────────── */
+
+.button,
+.primary-button {
+    -fx-background-color: #7A9E7E;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.button:hover,
+.primary-button:hover {
+    -fx-background-color: #5d7d61;
+}
+
+.danger-button {
+    -fx-background-color: #D98880;
+    /* Soft Red */
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #C0392B;
+}
+
+/* ───────────────────────── CARDS ───────────────────────── */
+
+.metric-card {
+    -fx-background-color: #F5F1E8;
+    -fx-border-color: transparent;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 8, 0, 0, 2);
+}
+
+.metric-value {
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-text-fill: #2F5D50;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.metric-label {
+    -fx-text-fill: #7A9E7E;
+    -fx-font-weight: bold;
+}
+
+.room-card {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E6D3B3;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
+}
+
+/* ───────────────────────── OVERLAY ───────────────────────── */
+
+.dark-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.45);
+    /* Dark translucent overlay for maximum readability */
+}
+
+.tab-pane {
+    -fx-background-color: transparent;
+}
+
+.tab {
+    -fx-background-color: #E6D3B3;
+    -fx-text-base-color: #2F5D50;
+}
+
+.tab:selected {
+    -fx-background-color: #7A9E7E;
+    -fx-text-base-color: #FFFFFF;
+}
